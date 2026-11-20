@@ -1,7 +1,8 @@
 # Supplementary material — Adaptation opportunities in Byzantine-robust aggregation for federated learning (P1)
 
-> **Working version, not yet deposited.** Items marked `[TO FILL]` must be resolved before the
-> Zenodo upload (see the checklist at the end of `Supplementary.md`).
+> Supplementary material of the article *Oportunidades de Adaptação na Agregação
+> Bizantino-Robusta em Aprendizado Federado* (provisional title; the final one will be in
+> English). Version 0.1.
 
 This deposit contains everything needed to trace each result of the article back to the runs,
 seeds, configurations, code and statistical procedures that produced it:
@@ -97,7 +98,8 @@ partitions) and the environment of `environment/`. A single job is one line of
 `results/p1_campaign/jobs.txt` (or `x1_jobs.txt`, `x5_jobs.txt`); the runner refuses a job whose
 settings or code hash differ from its block's frozen values, and requires the thread/ISA
 environment variables listed in `campaign_job.py::check_environment`.
-`[TO FILL: a tested end-to-end command sequence on a clean machine, with expected runtime.]`
+A full re-run on a clean machine has not been tested end to end; the partitions can be checked
+against `provenance/data_partitions.csv`, and the observed cost per round is in tables S13/S13b.
 
 ## Deposit scripts
 
@@ -106,15 +108,19 @@ environment variables listed in `campaign_job.py::check_environment`.
 | `collect_sources.py` | author's machine, once | copies outputs from the two worktrees byte for byte; writes `provenance/sources.csv`; archives the code |
 | `map_code_hashes.py` | author's machine, once | maps each per-file hash frozen in a plan/addendum to the commits containing it |
 | `freeze_timeline.py` | author's machine, once | freeze statement vs file time vs first commit vs first public push vs first run |
+| `hash_partitions.py` | author's machine, once | SHA-256, row count and size of every data partition file used (`provenance/data_partitions.csv`) |
 | `build_tables.py` | anywhere | builds `tables/` from `results/` |
 | `verify.py` | anywhere | integrity checks; `--write` rebuilds `manifest.csv` |
 
 ## License
 
-`[TO FILL]` Code in `code/` is MIT-licensed (see `LICENSE` inside each archive). A license for
-the data, tables and documents (e.g. CC BY 4.0) has not been chosen yet. MNIST and CIFAR-10 are
-not redistributed here.
+- Code (the archives in `code/`) and the deposit scripts (`scripts/`): MIT, see `LICENSE`.
+- Data, run outputs, tables and documents: CC BY 4.0, see `LICENSE-data`.
+
+MNIST and CIFAR-10 are not redistributed here; they keep their own terms.
 
 ## Citation
 
-`[TO FILL: authors, title, version DOI and concept DOI after the Zenodo upload.]`
+Vanderson S. de O. L. Sampaio and Douglas D. J. de Macedo (Federal University of Santa
+Catarina). Machine-readable metadata: `CITATION.cff` and `.zenodo.json`. The DOI is assigned by
+Zenodo when a GitHub release of this repository is archived.

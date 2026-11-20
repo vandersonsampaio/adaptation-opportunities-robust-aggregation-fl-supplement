@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use these data or scripts, please cite the article below and this repository."
+type: dataset
+title: "Adaptation Opportunities in Byzantine-Robust Aggregation for Federated Learning: Supplementary Material"
+abstract: >-
+  Supplementary material for a study of adaptation opportunities in Byzantine-robust
+  aggregation for federated learning (MNIST and CIFAR-10): frozen analysis plans and addenda
+  with recorded SHA-256 hashes, per-seed run outputs, analysis outputs, statistical contrasts,
+  supplementary tables, provenance records, archived code, and the scripts that rebuild the
+  tables and verify the deposit.
+version: "0.1"
+date-released: 2026-11-20
+authors:
+  - given-names: "Vanderson S. de O. L."
+    family-names: Sampaio
+    affiliation: "Department of Informatics and Statistics (INE), Federal University of Santa Catarina"
+    orcid: "https://orcid.org/0000-0002-0509-4638"
+  - given-names: "Douglas D. J."
+    name-particle: de
+    family-names: Macedo
+    affiliation: "Federal University of Santa Catarina"
+    orcid: "https://orcid.org/0000-0002-3237-4168"
+license: CC-BY-4.0
+repository-code: "https://github.com/vandersonsampaio/fl-gradf"
+keywords:
+  - Federated Learning
+  - Byzantine-Robust Aggregation
+  - Model Poisoning
+  - Adaptive Defenses
+  - FLTrust
+  - Headroom
+  - Reproducibility
+preferred-citation:
+  type: article
+  title: "Oportunidades de Adaptação na Agregação Bizantino-Robusta em Aprendizado Federado"
+  notes: "Provisional title; the final title will be in English."
+  authors:
+    - given-names: "Vanderson S. de O. L."
+      family-names: Sampaio
+      orcid: "https://orcid.org/0000-0002-0509-4638"
+    - given-names: "Douglas D. J."
+      name-particle: de
+      family-names: Macedo
+      orcid: "https://orcid.org/0000-0002-3237-4168"
+  year: 2026

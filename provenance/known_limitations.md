@@ -34,5 +34,6 @@ deposit and its provenance records.
    frozen documents.
 8. **Datasets are not redistributed.** `data/download_datasets.py` (inside the code archives)
    downloads MNIST and CIFAR-10 and builds the partitions; the SHA-256 of the CIFAR-10 partition
-   files used on all three machines is recorded only as "identical" in
-   `results/p1_campaign/checks/SUMMARY.md`, not as a list. `[TO FILL: add the partition hashes.]`
+   files was checked to be identical on all three machines
+   (`results/p1_campaign/checks/SUMMARY.md`); the list of hashes, computed on the author's PC,
+   is in `provenance/data_partitions.csv`.

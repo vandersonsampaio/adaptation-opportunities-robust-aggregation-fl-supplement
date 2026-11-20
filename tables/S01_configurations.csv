@@ -1,6 +1,6 @@
 parameter,mnist,cifar10,source
 Model,multinomial logistic regression,small CNN,"code: src/fl/federated_learner.py (_LogisticModel, _CNNModel)"
-Model parameters,"7,850","34,522",manuscript; CNN count also in src/defense/hardening.py::legacy_dp_epsilon_for docstring
+Model parameters,"7,850","34,522",logistic: 784 x 10 + 10; CNN: src/defense/hardening.py::legacy_dp_epsilon_for docstring
 CNN architecture,-,"Conv2D(8,3x3)+MaxPool2 -> Conv2D(16,3x3)+MaxPool2 -> Dense(32) -> Dense(10)","code: src/fl/federated_learner.py, _CNNModel"
 Clients / Byzantine,10 / 2,10 / 2 (ids 0 and 1),code: scripts/p1/campaign_job.py (byzantine_fraction=0.2); exp9/exp10 defaults
 Rounds R,15,110,exp9 --n_rounds default; campaign_job.py ROUNDS

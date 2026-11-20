@@ -1,0 +1,13 @@
+Copyright (c) 2026 Vanderson S. de O. L. Sampaio and Douglas D. J. de Macedo
+
+The data, run outputs, tables and documents in this repository (everything except `scripts/`
+and `code/`) are licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0).
+
+You are free to share and adapt the material for any purpose, even commercially, provided you
+give appropriate credit, provide a link to the license, and indicate if changes were made.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/
+
+MNIST and CIFAR-10 are not redistributed here and remain under their own terms.

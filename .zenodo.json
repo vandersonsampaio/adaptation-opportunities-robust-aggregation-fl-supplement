@@ -1,0 +1,16 @@
+{
+  "title": "Adaptation Opportunities in Byzantine-Robust Aggregation for Federated Learning: Supplementary Material",
+  "upload_type": "dataset",
+  "version": "0.1",
+  "description": "Supplementary material for a study of adaptation opportunities in Byzantine-robust aggregation for federated learning (MNIST and CIFAR-10): frozen analysis plans and addenda with recorded SHA-256 hashes, per-seed run outputs, analysis outputs, statistical contrasts, supplementary tables, provenance records, archived code (fl-gradf tags p1.2.0-cifar10 and p1.2.0-mnist), and the scripts that rebuild the tables and verify the deposit. Data, tables and documents: CC BY 4.0; code and scripts: MIT.",
+  "creators": [
+    {"name": "Sampaio, Vanderson S. de O. L.", "affiliation": "Department of Informatics and Statistics (INE), Federal University of Santa Catarina", "orcid": "0000-0002-0509-4638"},
+    {"name": "de Macedo, Douglas D. J.", "affiliation": "Federal University of Santa Catarina", "orcid": "0000-0002-3237-4168"}
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["Federated Learning", "Byzantine-Robust Aggregation", "Model Poisoning", "Adaptive Defenses", "FLTrust", "Headroom", "Reproducibility"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/vandersonsampaio/fl-gradf/tree/p1.2.0-cifar10", "relation": "isSupplementTo", "resource_type": "software"},
+    {"identifier": "https://github.com/vandersonsampaio/fl-gradf/tree/p1.2.0-mnist", "relation": "isSupplementTo", "resource_type": "software"}
+  ]
+}

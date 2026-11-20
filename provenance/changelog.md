@@ -1,6 +1,6 @@
 # Changelog of the deposit
 
-## 0.1 — 2026-11-20 (working version, not uploaded)
+## 0.1 — 2026-11-20
 
 * Assembled with `scripts/collect_sources.py` from `p1/segunda-submissao` @ `26f857b` and
   `p1/global-lr` @ `db3a5cd` (outputs) with code archived at `26f857b` and `b2101d2`.
@@ -10,5 +10,9 @@
 * Code cited by the annotated tags `p1.2.0-cifar10` (`b2101d2`) and `p1.2.0-mnist` (`26f857b`),
   published in the code repository on 2026-11-20 after both P1 branches were merged into `main`
   with merge commits (PRs #4 and #6; `main` at `2dac322`).
+* Authors, licenses (MIT for code and scripts, CC BY 4.0 for data and documents), `CITATION.cff`
+  and `.zenodo.json` added; open placeholders resolved from the code and data: equations of the
+  headroom and contrasts, data, model, rule, agent and hardening settings, Wilcoxon settings,
+  and partition hashes (`scripts/hash_partitions.py`, `provenance/data_partitions.csv`).
 * `scripts/verify.py`: manifest, 21 frozen-document hashes, 3 aggregate code hashes and the code
   hash of all 6,274 CIFAR-10 runs pass.
