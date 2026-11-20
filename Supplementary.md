@@ -17,7 +17,7 @@
 | Supplement version | 0.1 (draft) |
 | Zenodo version DOI / concept DOI | `[TO FILL after upload]` |
 | Code repository | https://github.com/vandersonsampaio/fl-gradf |
-| Code commits | `b2101d2` (`p1/global-lr`, CIFAR-10) and `26f857b` (`p1/segunda-submissao`, MNIST); archives in `code/` |
+| Code versions | tag `p1.2.0-cifar10` (commit `b2101d2`, CIFAR-10) and tag `p1.2.0-mnist` (commit `26f857b`, MNIST); archives in `code/` |
 | License (data, tables, documents) | `[TO FILL]`; code is MIT |
 | Frozen plans | `tables/S00_frozen_documents.csv`; timeline in `provenance/freeze_timeline.csv` |
 | Software environment | `environment/` |
@@ -517,8 +517,8 @@ category after Holm/TOST; no LOSO selection uses the held-out seed; all files ma
 > The supplementary material — frozen plans with recorded hashes, run outputs per seed, analysis
 > outputs, statistical contrasts, supplementary tables and the scripts that regenerate them — is
 > archived on Zenodo at [VERSION DOI]. The code is available at
-> https://github.com/vandersonsampaio/fl-gradf, commits b2101d2 and 26f857b, and is also archived
-> in the deposit.
+> https://github.com/vandersonsampaio/fl-gradf, tags p1.2.0-cifar10 (commit b2101d2) and
+> p1.2.0-mnist (commit 26f857b), and is also archived in the deposit.
 
 Adjust to what is actually deposited.
 

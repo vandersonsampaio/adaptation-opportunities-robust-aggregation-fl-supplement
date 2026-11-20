@@ -54,12 +54,14 @@ deposit and nothing else. Expected output of `verify.py` on this version: `ALL O
 
 ## Code
 
-| archive | branch @ commit | covers |
-|---|---|---|
-| `code/fl-gradf_p1-global-lr_b2101d2.tar.gz` | `p1/global-lr` @ `b2101d2` | CIFAR-10 campaign, X1, X5 (job runners, analysis) |
-| `code/fl-gradf_p1-segunda-submissao_26f857b.tar.gz` | `p1/segunda-submissao` @ `26f857b` | MNIST reruns, addenda, E4a, ablations |
+| archive | tag | commit (branch where it was made) | covers |
+|---|---|---|---|
+| `code/fl-gradf_p1-global-lr_b2101d2.tar.gz` | `p1.2.0-cifar10` | `b2101d2` (`p1/global-lr`) | CIFAR-10 campaign, X1, X5 (job runners, analysis) |
+| `code/fl-gradf_p1-segunda-submissao_26f857b.tar.gz` | `p1.2.0-mnist` | `26f857b` (`p1/segunda-submissao`) | MNIST reruns, addenda, E4a, ablations |
 
-Public repository: https://github.com/vandersonsampaio/fl-gradf `[TO FILL: confirm it stays public; consider a release tag]`.
+Public repository: https://github.com/vandersonsampaio/fl-gradf. Both branches were merged into
+`main` with merge commits (PRs #4 and #6), so both commits are reachable from `main`; the annotated
+tags point at them.
 
 `b2101d2` is the last commit of `p1/global-lr` whose code reproduces the three aggregate code
 hashes frozen for the CIFAR-10 runs (`CODE.sha256` d5ed26d6…, `X1_CODE.sha256` 19d05b19…,
