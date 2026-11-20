@@ -60,8 +60,13 @@ deposit and nothing else. Expected output of `verify.py` on this version: `ALL O
 | `code/fl-gradf_p1-segunda-submissao_26f857b.tar.gz` | `p1.2.0-mnist` | `26f857b` (`p1/segunda-submissao`) | MNIST reruns, addenda, E4a, ablations |
 
 Public repository: https://github.com/vandersonsampaio/fl-gradf. Both branches were merged into
-`main` with merge commits (PRs #4 and #6), so both commits are reachable from `main`; the annotated
-tags point at them.
+`main` with merge commits (PRs #4 and #6, merge commit `2dac322`, 2026-11-20), so both commits are
+reachable from `main`; the annotated tags, published on 2026-11-20, point at them:
+
+```bash
+git clone https://github.com/vandersonsampaio/fl-gradf && cd fl-gradf
+git checkout p1.2.0-cifar10   # or p1.2.0-mnist
+```
 
 `b2101d2` is the last commit of `p1/global-lr` whose code reproduces the three aggregate code
 hashes frozen for the CIFAR-10 runs (`CODE.sha256` d5ed26d6…, `X1_CODE.sha256` 19d05b19…,
