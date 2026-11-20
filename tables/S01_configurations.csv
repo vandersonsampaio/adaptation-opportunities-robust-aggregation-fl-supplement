@@ -1,0 +1,19 @@
+parameter,mnist,cifar10,source
+Model,multinomial logistic regression,small CNN,"code: src/fl/federated_learner.py (_LogisticModel, _CNNModel)"
+Model parameters,"7,850","34,522",manuscript; CNN count also in src/defense/hardening.py::legacy_dp_epsilon_for docstring
+CNN architecture,-,"Conv2D(8,3x3)+MaxPool2 -> Conv2D(16,3x3)+MaxPool2 -> Dense(32) -> Dense(10)","code: src/fl/federated_learner.py, _CNNModel"
+Clients / Byzantine,10 / 2,10 / 2 (ids 0 and 1),code: scripts/p1/campaign_job.py (byzantine_fraction=0.2); exp9/exp10 defaults
+Rounds R,15,110,exp9 --n_rounds default; campaign_job.py ROUNDS
+Local training,"SGD, batch 32, 5 epochs, lr 0.01","SGD, batch 32, 2 epochs, lr 0.01","federated_learner.py defaults; campaign_job.py EPOCHS, LOCAL_LR"
+Root sizes,"100 (main), 3,000 (enlarged), 50 (sensitivity)","100 (main), 2,500 (enlarged)",run outputs (root field / directory names)
+Server update (FLTrust g0),step parity: median of the clients' step count (main); epochs over the root (sensitivity),same,server_steps field of each run; results/p1_parity/PLAN.md
+Global rate factor,1,1/3 (confirmatory); 1 (sensitivity / exploratory),global_lr field of each run; PREREGISTRATION.md Sec. 2
+Layer-1 threshold tau,5,7.86,campaign_job.py TAU_CNN; results/p1_parity/RESULTS.md
+Layer-2 noise,"legacy Laplace, dp_epsilon 50","legacy Laplace, epsilon rescaled to keep the MNIST noise norm (~104.9)",src/defense/hardening.py::legacy_dp_epsilon_for
+Heterogeneity alpha_Dir,"0.5, 0.1, 0.05","0.5, 0.1, 0.05",run outputs
+Attacks (full grid),7,7,campaign_job.py ATTACKS; see S04
+System-comparison grid,18 and 12 cells (level 1),12 cells (level 1),campaign_job.py E3_CELLS
+Primary metric,mean test accuracy over rounds 11-15,mean test accuracy over rounds 106-110,primary_trailing5 / accuracy_trailing5 fields
+Seeds,42-51,42-51,run outputs
+Partition,"Dirichlet non-IID, fixed per alpha (seed varies training, not partition)",same,results/p1_audit/AUDIT.md; PREREGISTRATION.md Sec. 10
+Execution,"CPU, 1 thread per process","CPU, 1 thread per process; PC + 2 Azure D4as_v7 VMs",campaign_job.py check_environment; machine field

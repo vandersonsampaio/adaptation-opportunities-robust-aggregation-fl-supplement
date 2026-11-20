@@ -1,0 +1,8 @@
+dataset,factor,cells,metric,D_7,D_R,ratio_D7_over_DR
+cifar10,1,12,trailing5,3.59977,1.66242,2.16538
+cifar10,1/3,12,trailing5,3.28662,0.7266,4.52328
+cifar10,1/3,18,trailing5,3.55172,1.36058,2.61045
+cifar10,1/3,21,trailing5,6.53457,3.85596,1.69467
+mnist,1,12,trailing5,2.64238,0.95475,2.76762
+mnist,1,18,trailing5,3.49976,1.62712,2.15089
+mnist,1,21,trailing5,4.05935,2.2735,1.78551

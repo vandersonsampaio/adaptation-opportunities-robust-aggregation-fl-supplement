@@ -1,0 +1,8 @@
+2026-10-30 16:30:52 waiting for W1 (86 final JSONs, no W1 process)
+2026-11-01 12:40:55 W1 finished; items 1 (mnist_fixed, 8 processes) and 3 (cifar_blockC, 12 processes) start (PGID 3761520)
+2026-11-01 16:19:01 items 1 and 3 ended: 30/30 and 12/12 done, 0 failed
+2026-11-01 16:19:01 item 2 (mnist_rq3, 10 processes) starts
+2026-11-01 19:04:31 item 2 ended: 20/20 done, 0 failed
+2026-11-01 19:04:31 item 4 (part D cost probe, 12 processes, alone) starts
+2026-11-01 20:09:04 item 4 ended: 2026-11-01 20:09:04 PROBE_END
+2026-11-01 20:09:04 CHAIN_END

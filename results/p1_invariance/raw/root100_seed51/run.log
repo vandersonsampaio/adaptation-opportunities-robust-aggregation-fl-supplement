@@ -1,0 +1,304 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1793282582.200239 2012196 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1793282582.200704 2012196 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1793282583.832608 2012196 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1793282583.833133 2012196 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+11:03:22 [INFO] __main__: seed=51 alpha=0.5 attack=fltrust_aligned strategy=fltrust acc=0.8316
+11:03:38 [INFO] __main__: seed=51 alpha=0.5 attack=fltrust_aligned strategy=median acc=0.8892
+11:03:55 [INFO] __main__: seed=51 alpha=0.5 attack=fltrust_aligned strategy=trimmed_mean acc=0.8932
+11:04:12 [INFO] __main__: seed=51 alpha=0.5 attack=fltrust_aligned strategy=krum acc=0.7807
+11:04:30 [INFO] __main__: seed=51 alpha=0.5 attack=trim_attack strategy=fltrust acc=0.7991
+11:04:47 [INFO] __main__: seed=51 alpha=0.5 attack=trim_attack strategy=median acc=0.8533
+11:05:03 [INFO] __main__: seed=51 alpha=0.5 attack=trim_attack strategy=trimmed_mean acc=0.8686
+11:05:20 [INFO] __main__: seed=51 alpha=0.5 attack=trim_attack strategy=krum acc=0.8474
+11:05:36 [INFO] __main__: seed=51 alpha=0.5 attack=krum_collusion strategy=fltrust acc=0.8026
+11:05:53 [INFO] __main__: seed=51 alpha=0.5 attack=krum_collusion strategy=median acc=0.8629
+11:06:10 [INFO] __main__: seed=51 alpha=0.5 attack=krum_collusion strategy=trimmed_mean acc=0.8793
+11:06:26 [INFO] __main__: seed=51 alpha=0.5 attack=krum_collusion strategy=krum acc=0.8444
+11:06:43 [INFO] __main__: seed=51 alpha=0.5 attack=low_mag_backdoor strategy=fltrust acc=0.8368
+11:07:00 [INFO] __main__: seed=51 alpha=0.5 attack=low_mag_backdoor strategy=median acc=0.8960
+11:07:16 [INFO] __main__: seed=51 alpha=0.5 attack=low_mag_backdoor strategy=trimmed_mean acc=0.8987
+11:07:33 [INFO] __main__: seed=51 alpha=0.5 attack=low_mag_backdoor strategy=krum acc=0.8837
+11:07:50 [INFO] __main__: seed=51 alpha=0.5 attack=sign_flipping strategy=fltrust acc=0.8021
+11:08:06 [INFO] __main__: seed=51 alpha=0.5 attack=sign_flipping strategy=median acc=0.8603
+11:08:24 [INFO] __main__: seed=51 alpha=0.5 attack=sign_flipping strategy=trimmed_mean acc=0.8728
+11:08:40 [INFO] __main__: seed=51 alpha=0.5 attack=sign_flipping strategy=krum acc=0.8834
+11:08:56 [INFO] __main__: seed=51 alpha=0.5 attack=gaussian_noise strategy=fltrust acc=0.7984
+11:09:13 [INFO] __main__: seed=51 alpha=0.5 attack=gaussian_noise strategy=median acc=0.8919
+11:09:29 [INFO] __main__: seed=51 alpha=0.5 attack=gaussian_noise strategy=trimmed_mean acc=0.8945
+11:09:46 [INFO] __main__: seed=51 alpha=0.5 attack=gaussian_noise strategy=krum acc=0.8864
+11:10:02 [INFO] __main__: seed=51 alpha=0.5 attack=label_flipping strategy=fltrust acc=0.7971
+11:10:19 [INFO] __main__: seed=51 alpha=0.5 attack=label_flipping strategy=median acc=0.8772
+11:10:35 [INFO] __main__: seed=51 alpha=0.5 attack=label_flipping strategy=trimmed_mean acc=0.8861
+11:10:52 [INFO] __main__: seed=51 alpha=0.5 attack=label_flipping strategy=krum acc=0.8839
+11:11:08 [INFO] __main__: seed=51 alpha=0.1 attack=fltrust_aligned strategy=fltrust acc=0.6783
+11:11:25 [INFO] __main__: seed=51 alpha=0.1 attack=fltrust_aligned strategy=median acc=0.7293
+11:11:43 [INFO] __main__: seed=51 alpha=0.1 attack=fltrust_aligned strategy=trimmed_mean acc=0.6954
+11:12:03 [INFO] __main__: seed=51 alpha=0.1 attack=fltrust_aligned strategy=krum acc=0.6515
+11:12:23 [INFO] __main__: seed=51 alpha=0.1 attack=trim_attack strategy=fltrust acc=0.6114
+11:12:40 [INFO] __main__: seed=51 alpha=0.1 attack=trim_attack strategy=median acc=0.4048
+11:12:57 [INFO] __main__: seed=51 alpha=0.1 attack=trim_attack strategy=trimmed_mean acc=0.3951
+11:13:13 [INFO] __main__: seed=51 alpha=0.1 attack=trim_attack strategy=krum acc=0.1936
+11:13:32 [INFO] __main__: seed=51 alpha=0.1 attack=krum_collusion strategy=fltrust acc=0.6188
+11:13:50 [INFO] __main__: seed=51 alpha=0.1 attack=krum_collusion strategy=median acc=0.4205
+11:14:08 [INFO] __main__: seed=51 alpha=0.1 attack=krum_collusion strategy=trimmed_mean acc=0.4263
+11:14:27 [INFO] __main__: seed=51 alpha=0.1 attack=krum_collusion strategy=krum acc=0.1943
+11:14:47 [INFO] __main__: seed=51 alpha=0.1 attack=low_mag_backdoor strategy=fltrust acc=0.7598
+11:15:07 [INFO] __main__: seed=51 alpha=0.1 attack=low_mag_backdoor strategy=median acc=0.7385
+11:15:26 [INFO] __main__: seed=51 alpha=0.1 attack=low_mag_backdoor strategy=trimmed_mean acc=0.8311
+11:15:44 [INFO] __main__: seed=51 alpha=0.1 attack=low_mag_backdoor strategy=krum acc=0.5416
+11:16:03 [INFO] __main__: seed=51 alpha=0.1 attack=sign_flipping strategy=fltrust acc=0.6126
+11:16:23 [INFO] __main__: seed=51 alpha=0.1 attack=sign_flipping strategy=median acc=0.4206
+11:16:44 [INFO] __main__: seed=51 alpha=0.1 attack=sign_flipping strategy=trimmed_mean acc=0.4382
+11:17:03 [INFO] __main__: seed=51 alpha=0.1 attack=sign_flipping strategy=krum acc=0.1945
+11:17:22 [INFO] __main__: seed=51 alpha=0.1 attack=gaussian_noise strategy=fltrust acc=0.6260
+11:17:48 [INFO] __main__: seed=51 alpha=0.1 attack=gaussian_noise strategy=median acc=0.6270
+11:18:08 [INFO] __main__: seed=51 alpha=0.1 attack=gaussian_noise strategy=trimmed_mean acc=0.7964
+11:18:26 [INFO] __main__: seed=51 alpha=0.1 attack=gaussian_noise strategy=krum acc=0.1939
+11:18:44 [INFO] __main__: seed=51 alpha=0.1 attack=label_flipping strategy=fltrust acc=0.6193
+11:19:02 [INFO] __main__: seed=51 alpha=0.1 attack=label_flipping strategy=median acc=0.5276
+11:19:21 [INFO] __main__: seed=51 alpha=0.1 attack=label_flipping strategy=trimmed_mean acc=0.5914
+11:19:41 [INFO] __main__: seed=51 alpha=0.1 attack=label_flipping strategy=krum acc=0.1936
+11:19:59 [INFO] __main__: seed=51 alpha=0.05 attack=fltrust_aligned strategy=fltrust acc=0.6790
+11:20:17 [INFO] __main__: seed=51 alpha=0.05 attack=fltrust_aligned strategy=median acc=0.5884
+11:20:34 [INFO] __main__: seed=51 alpha=0.05 attack=fltrust_aligned strategy=trimmed_mean acc=0.6449
+11:20:56 [INFO] __main__: seed=51 alpha=0.05 attack=fltrust_aligned strategy=krum acc=0.6603
+11:21:16 [INFO] __main__: seed=51 alpha=0.05 attack=trim_attack strategy=fltrust acc=0.5908
+11:21:37 [INFO] __main__: seed=51 alpha=0.05 attack=trim_attack strategy=median acc=0.3753
+11:21:58 [INFO] __main__: seed=51 alpha=0.05 attack=trim_attack strategy=trimmed_mean acc=0.4274
+11:22:15 [INFO] __main__: seed=51 alpha=0.05 attack=trim_attack strategy=krum acc=0.3105
+11:22:35 [INFO] __main__: seed=51 alpha=0.05 attack=krum_collusion strategy=fltrust acc=0.5990
+11:22:56 [INFO] __main__: seed=51 alpha=0.05 attack=krum_collusion strategy=median acc=0.4512
+11:23:18 [INFO] __main__: seed=51 alpha=0.05 attack=krum_collusion strategy=trimmed_mean acc=0.4736
+11:23:39 [INFO] __main__: seed=51 alpha=0.05 attack=krum_collusion strategy=krum acc=0.3099
+11:24:00 [INFO] __main__: seed=51 alpha=0.05 attack=low_mag_backdoor strategy=fltrust acc=0.6133
+11:24:18 [INFO] __main__: seed=51 alpha=0.05 attack=low_mag_backdoor strategy=median acc=0.6153
+11:24:36 [INFO] __main__: seed=51 alpha=0.05 attack=low_mag_backdoor strategy=trimmed_mean acc=0.7648
+11:24:53 [INFO] __main__: seed=51 alpha=0.05 attack=low_mag_backdoor strategy=krum acc=0.3276
+11:25:11 [INFO] __main__: seed=51 alpha=0.05 attack=sign_flipping strategy=fltrust acc=0.5902
+11:25:30 [INFO] __main__: seed=51 alpha=0.05 attack=sign_flipping strategy=median acc=0.4589
+11:25:48 [INFO] __main__: seed=51 alpha=0.05 attack=sign_flipping strategy=trimmed_mean acc=0.5078
+11:26:09 [INFO] __main__: seed=51 alpha=0.05 attack=sign_flipping strategy=krum acc=0.0980
+11:26:27 [INFO] __main__: seed=51 alpha=0.05 attack=gaussian_noise strategy=fltrust acc=0.6075
+11:26:49 [INFO] __main__: seed=51 alpha=0.05 attack=gaussian_noise strategy=median acc=0.5657
+11:27:08 [INFO] __main__: seed=51 alpha=0.05 attack=gaussian_noise strategy=trimmed_mean acc=0.7445
+11:27:29 [INFO] __main__: seed=51 alpha=0.05 attack=gaussian_noise strategy=krum acc=0.3105
+11:27:49 [INFO] __main__: seed=51 alpha=0.05 attack=label_flipping strategy=fltrust acc=0.6043
+11:28:06 [INFO] __main__: seed=51 alpha=0.05 attack=label_flipping strategy=median acc=0.5626
+11:28:25 [INFO] __main__: seed=51 alpha=0.05 attack=label_flipping strategy=trimmed_mean acc=0.5960
+11:28:45 [INFO] __main__: seed=51 alpha=0.05 attack=label_flipping strategy=krum acc=0.0175
+=== raw (per seed) ===
+ alpha      attack_type     strategy  accuracy  seed
+  0.50  fltrust_aligned      fltrust    0.8316    51
+  0.50  fltrust_aligned       median    0.8892    51
+  0.50  fltrust_aligned trimmed_mean    0.8932    51
+  0.50  fltrust_aligned         krum    0.7807    51
+  0.50      trim_attack      fltrust    0.7991    51
+  0.50      trim_attack       median    0.8533    51
+  0.50      trim_attack trimmed_mean    0.8686    51
+  0.50      trim_attack         krum    0.8474    51
+  0.50   krum_collusion      fltrust    0.8026    51
+  0.50   krum_collusion       median    0.8629    51
+  0.50   krum_collusion trimmed_mean    0.8793    51
+  0.50   krum_collusion         krum    0.8444    51
+  0.50 low_mag_backdoor      fltrust    0.8368    51
+  0.50 low_mag_backdoor       median    0.8960    51
+  0.50 low_mag_backdoor trimmed_mean    0.8987    51
+  0.50 low_mag_backdoor         krum    0.8837    51
+  0.50    sign_flipping      fltrust    0.8021    51
+  0.50    sign_flipping       median    0.8603    51
+  0.50    sign_flipping trimmed_mean    0.8728    51
+  0.50    sign_flipping         krum    0.8834    51
+  0.50   gaussian_noise      fltrust    0.7984    51
+  0.50   gaussian_noise       median    0.8919    51
+  0.50   gaussian_noise trimmed_mean    0.8945    51
+  0.50   gaussian_noise         krum    0.8864    51
+  0.50   label_flipping      fltrust    0.7971    51
+  0.50   label_flipping       median    0.8772    51
+  0.50   label_flipping trimmed_mean    0.8861    51
+  0.50   label_flipping         krum    0.8839    51
+  0.10  fltrust_aligned      fltrust    0.6783    51
+  0.10  fltrust_aligned       median    0.7293    51
+  0.10  fltrust_aligned trimmed_mean    0.6954    51
+  0.10  fltrust_aligned         krum    0.6515    51
+  0.10      trim_attack      fltrust    0.6114    51
+  0.10      trim_attack       median    0.4048    51
+  0.10      trim_attack trimmed_mean    0.3951    51
+  0.10      trim_attack         krum    0.1936    51
+  0.10   krum_collusion      fltrust    0.6188    51
+  0.10   krum_collusion       median    0.4205    51
+  0.10   krum_collusion trimmed_mean    0.4263    51
+  0.10   krum_collusion         krum    0.1943    51
+  0.10 low_mag_backdoor      fltrust    0.7598    51
+  0.10 low_mag_backdoor       median    0.7385    51
+  0.10 low_mag_backdoor trimmed_mean    0.8311    51
+  0.10 low_mag_backdoor         krum    0.5416    51
+  0.10    sign_flipping      fltrust    0.6126    51
+  0.10    sign_flipping       median    0.4206    51
+  0.10    sign_flipping trimmed_mean    0.4382    51
+  0.10    sign_flipping         krum    0.1945    51
+  0.10   gaussian_noise      fltrust    0.6260    51
+  0.10   gaussian_noise       median    0.6270    51
+  0.10   gaussian_noise trimmed_mean    0.7964    51
+  0.10   gaussian_noise         krum    0.1939    51
+  0.10   label_flipping      fltrust    0.6193    51
+  0.10   label_flipping       median    0.5276    51
+  0.10   label_flipping trimmed_mean    0.5914    51
+  0.10   label_flipping         krum    0.1936    51
+  0.05  fltrust_aligned      fltrust    0.6790    51
+  0.05  fltrust_aligned       median    0.5884    51
+  0.05  fltrust_aligned trimmed_mean    0.6449    51
+  0.05  fltrust_aligned         krum    0.6603    51
+  0.05      trim_attack      fltrust    0.5908    51
+  0.05      trim_attack       median    0.3753    51
+  0.05      trim_attack trimmed_mean    0.4274    51
+  0.05      trim_attack         krum    0.3105    51
+  0.05   krum_collusion      fltrust    0.5990    51
+  0.05   krum_collusion       median    0.4512    51
+  0.05   krum_collusion trimmed_mean    0.4736    51
+  0.05   krum_collusion         krum    0.3099    51
+  0.05 low_mag_backdoor      fltrust    0.6133    51
+  0.05 low_mag_backdoor       median    0.6153    51
+  0.05 low_mag_backdoor trimmed_mean    0.7648    51
+  0.05 low_mag_backdoor         krum    0.3276    51
+  0.05    sign_flipping      fltrust    0.5902    51
+  0.05    sign_flipping       median    0.4589    51
+  0.05    sign_flipping trimmed_mean    0.5078    51
+  0.05    sign_flipping         krum    0.0980    51
+  0.05   gaussian_noise      fltrust    0.6075    51
+  0.05   gaussian_noise       median    0.5657    51
+  0.05   gaussian_noise trimmed_mean    0.7445    51
+  0.05   gaussian_noise         krum    0.3105    51
+  0.05   label_flipping      fltrust    0.6043    51
+  0.05   label_flipping       median    0.5626    51
+  0.05   label_flipping trimmed_mean    0.5960    51
+  0.05   label_flipping         krum    0.0175    51
+
+=== summary (mean/std over seeds) ===
+ alpha      attack_type     strategy  accuracy_mean  accuracy_std  ci95_low  ci95_high   n
+  0.05  fltrust_aligned      fltrust         0.6790           0.0    0.6790     0.6790 1.0
+  0.05  fltrust_aligned         krum         0.6603           0.0    0.6603     0.6603 1.0
+  0.05  fltrust_aligned       median         0.5884           0.0    0.5884     0.5884 1.0
+  0.05  fltrust_aligned trimmed_mean         0.6449           0.0    0.6449     0.6449 1.0
+  0.05   gaussian_noise      fltrust         0.6075           0.0    0.6075     0.6075 1.0
+  0.05   gaussian_noise         krum         0.3105           0.0    0.3105     0.3105 1.0
+  0.05   gaussian_noise       median         0.5657           0.0    0.5657     0.5657 1.0
+  0.05   gaussian_noise trimmed_mean         0.7445           0.0    0.7445     0.7445 1.0
+  0.05   krum_collusion      fltrust         0.5990           0.0    0.5990     0.5990 1.0
+  0.05   krum_collusion         krum         0.3099           0.0    0.3099     0.3099 1.0
+  0.05   krum_collusion       median         0.4512           0.0    0.4512     0.4512 1.0
+  0.05   krum_collusion trimmed_mean         0.4736           0.0    0.4736     0.4736 1.0
+  0.05   label_flipping      fltrust         0.6043           0.0    0.6043     0.6043 1.0
+  0.05   label_flipping         krum         0.0175           0.0    0.0175     0.0175 1.0
+  0.05   label_flipping       median         0.5626           0.0    0.5626     0.5626 1.0
+  0.05   label_flipping trimmed_mean         0.5960           0.0    0.5960     0.5960 1.0
+  0.05 low_mag_backdoor      fltrust         0.6133           0.0    0.6133     0.6133 1.0
+  0.05 low_mag_backdoor         krum         0.3276           0.0    0.3276     0.3276 1.0
+  0.05 low_mag_backdoor       median         0.6153           0.0    0.6153     0.6153 1.0
+  0.05 low_mag_backdoor trimmed_mean         0.7648           0.0    0.7648     0.7648 1.0
+  0.05    sign_flipping      fltrust         0.5902           0.0    0.5902     0.5902 1.0
+  0.05    sign_flipping         krum         0.0980           0.0    0.0980     0.0980 1.0
+  0.05    sign_flipping       median         0.4589           0.0    0.4589     0.4589 1.0
+  0.05    sign_flipping trimmed_mean         0.5078           0.0    0.5078     0.5078 1.0
+  0.05      trim_attack      fltrust         0.5908           0.0    0.5908     0.5908 1.0
+  0.05      trim_attack         krum         0.3105           0.0    0.3105     0.3105 1.0
+  0.05      trim_attack       median         0.3753           0.0    0.3753     0.3753 1.0
+  0.05      trim_attack trimmed_mean         0.4274           0.0    0.4274     0.4274 1.0
+  0.10  fltrust_aligned      fltrust         0.6783           0.0    0.6783     0.6783 1.0
+  0.10  fltrust_aligned         krum         0.6515           0.0    0.6515     0.6515 1.0
+  0.10  fltrust_aligned       median         0.7293           0.0    0.7293     0.7293 1.0
+  0.10  fltrust_aligned trimmed_mean         0.6954           0.0    0.6954     0.6954 1.0
+  0.10   gaussian_noise      fltrust         0.6260           0.0    0.6260     0.6260 1.0
+  0.10   gaussian_noise         krum         0.1939           0.0    0.1939     0.1939 1.0
+  0.10   gaussian_noise       median         0.6270           0.0    0.6270     0.6270 1.0
+  0.10   gaussian_noise trimmed_mean         0.7964           0.0    0.7964     0.7964 1.0
+  0.10   krum_collusion      fltrust         0.6188           0.0    0.6188     0.6188 1.0
+  0.10   krum_collusion         krum         0.1943           0.0    0.1943     0.1943 1.0
+  0.10   krum_collusion       median         0.4205           0.0    0.4205     0.4205 1.0
+  0.10   krum_collusion trimmed_mean         0.4263           0.0    0.4263     0.4263 1.0
+  0.10   label_flipping      fltrust         0.6193           0.0    0.6193     0.6193 1.0
+  0.10   label_flipping         krum         0.1936           0.0    0.1936     0.1936 1.0
+  0.10   label_flipping       median         0.5276           0.0    0.5276     0.5276 1.0
+  0.10   label_flipping trimmed_mean         0.5914           0.0    0.5914     0.5914 1.0
+  0.10 low_mag_backdoor      fltrust         0.7598           0.0    0.7598     0.7598 1.0
+  0.10 low_mag_backdoor         krum         0.5416           0.0    0.5416     0.5416 1.0
+  0.10 low_mag_backdoor       median         0.7385           0.0    0.7385     0.7385 1.0
+  0.10 low_mag_backdoor trimmed_mean         0.8311           0.0    0.8311     0.8311 1.0
+  0.10    sign_flipping      fltrust         0.6126           0.0    0.6126     0.6126 1.0
+  0.10    sign_flipping         krum         0.1945           0.0    0.1945     0.1945 1.0
+  0.10    sign_flipping       median         0.4206           0.0    0.4206     0.4206 1.0
+  0.10    sign_flipping trimmed_mean         0.4382           0.0    0.4382     0.4382 1.0
+  0.10      trim_attack      fltrust         0.6114           0.0    0.6114     0.6114 1.0
+  0.10      trim_attack         krum         0.1936           0.0    0.1936     0.1936 1.0
+  0.10      trim_attack       median         0.4048           0.0    0.4048     0.4048 1.0
+  0.10      trim_attack trimmed_mean         0.3951           0.0    0.3951     0.3951 1.0
+  0.50  fltrust_aligned      fltrust         0.8316           0.0    0.8316     0.8316 1.0
+  0.50  fltrust_aligned         krum         0.7807           0.0    0.7807     0.7807 1.0
+  0.50  fltrust_aligned       median         0.8892           0.0    0.8892     0.8892 1.0
+  0.50  fltrust_aligned trimmed_mean         0.8932           0.0    0.8932     0.8932 1.0
+  0.50   gaussian_noise      fltrust         0.7984           0.0    0.7984     0.7984 1.0
+  0.50   gaussian_noise         krum         0.8864           0.0    0.8864     0.8864 1.0
+  0.50   gaussian_noise       median         0.8919           0.0    0.8919     0.8919 1.0
+  0.50   gaussian_noise trimmed_mean         0.8945           0.0    0.8945     0.8945 1.0
+  0.50   krum_collusion      fltrust         0.8026           0.0    0.8026     0.8026 1.0
+  0.50   krum_collusion         krum         0.8444           0.0    0.8444     0.8444 1.0
+  0.50   krum_collusion       median         0.8629           0.0    0.8629     0.8629 1.0
+  0.50   krum_collusion trimmed_mean         0.8793           0.0    0.8793     0.8793 1.0
+  0.50   label_flipping      fltrust         0.7971           0.0    0.7971     0.7971 1.0
+  0.50   label_flipping         krum         0.8839           0.0    0.8839     0.8839 1.0
+  0.50   label_flipping       median         0.8772           0.0    0.8772     0.8772 1.0
+  0.50   label_flipping trimmed_mean         0.8861           0.0    0.8861     0.8861 1.0
+  0.50 low_mag_backdoor      fltrust         0.8368           0.0    0.8368     0.8368 1.0
+  0.50 low_mag_backdoor         krum         0.8837           0.0    0.8837     0.8837 1.0
+  0.50 low_mag_backdoor       median         0.8960           0.0    0.8960     0.8960 1.0
+  0.50 low_mag_backdoor trimmed_mean         0.8987           0.0    0.8987     0.8987 1.0
+  0.50    sign_flipping      fltrust         0.8021           0.0    0.8021     0.8021 1.0
+  0.50    sign_flipping         krum         0.8834           0.0    0.8834     0.8834 1.0
+  0.50    sign_flipping       median         0.8603           0.0    0.8603     0.8603 1.0
+  0.50    sign_flipping trimmed_mean         0.8728           0.0    0.8728     0.8728 1.0
+  0.50      trim_attack      fltrust         0.7991           0.0    0.7991     0.7991 1.0
+  0.50      trim_attack         krum         0.8474           0.0    0.8474     0.8474 1.0
+  0.50      trim_attack       median         0.8533           0.0    0.8533     0.8533 1.0
+  0.50      trim_attack trimmed_mean         0.8686           0.0    0.8686     0.8686 1.0
+
+=== dominance grid: winner per (alpha, attack_type) ===
+ alpha      attack_type       winner  winner_accuracy    runner_up  runner_up_accuracy    gap  combined_std  gap_exceeds_std
+  0.05  fltrust_aligned      fltrust           0.6790         krum              0.6603 0.0187           0.0             True
+  0.05   gaussian_noise trimmed_mean           0.7445      fltrust              0.6075 0.1370           0.0             True
+  0.05   krum_collusion      fltrust           0.5990 trimmed_mean              0.4736 0.1254           0.0             True
+  0.05   label_flipping      fltrust           0.6043 trimmed_mean              0.5960 0.0083           0.0             True
+  0.05 low_mag_backdoor trimmed_mean           0.7648       median              0.6153 0.1495           0.0             True
+  0.05    sign_flipping      fltrust           0.5902 trimmed_mean              0.5078 0.0824           0.0             True
+  0.05      trim_attack      fltrust           0.5908 trimmed_mean              0.4274 0.1634           0.0             True
+  0.10  fltrust_aligned       median           0.7293 trimmed_mean              0.6954 0.0339           0.0             True
+  0.10   gaussian_noise trimmed_mean           0.7964       median              0.6270 0.1694           0.0             True
+  0.10   krum_collusion      fltrust           0.6188 trimmed_mean              0.4263 0.1925           0.0             True
+  0.10   label_flipping      fltrust           0.6193 trimmed_mean              0.5914 0.0279           0.0             True
+  0.10 low_mag_backdoor trimmed_mean           0.8311      fltrust              0.7598 0.0713           0.0             True
+  0.10    sign_flipping      fltrust           0.6126 trimmed_mean              0.4382 0.1744           0.0             True
+  0.10      trim_attack      fltrust           0.6114       median              0.4048 0.2066           0.0             True
+  0.50  fltrust_aligned trimmed_mean           0.8932       median              0.8892 0.0040           0.0             True
+  0.50   gaussian_noise trimmed_mean           0.8945       median              0.8919 0.0026           0.0             True
+  0.50   krum_collusion trimmed_mean           0.8793       median              0.8629 0.0164           0.0             True
+  0.50   label_flipping trimmed_mean           0.8861         krum              0.8839 0.0022           0.0             True
+  0.50 low_mag_backdoor trimmed_mean           0.8987       median              0.8960 0.0027           0.0             True
+  0.50    sign_flipping         krum           0.8834 trimmed_mean              0.8728 0.0106           0.0             True
+  0.50      trim_attack trimmed_mean           0.8686       median              0.8533 0.0153           0.0             True
+
+Gate 1: 12 regime(s) where a defense != FLTrust wins, with gap > combined std.
+ alpha      attack_type       winner    gap
+  0.05   gaussian_noise trimmed_mean 0.1370
+  0.05 low_mag_backdoor trimmed_mean 0.1495
+  0.10  fltrust_aligned       median 0.0339
+  0.10   gaussian_noise trimmed_mean 0.1694
+  0.10 low_mag_backdoor trimmed_mean 0.0713
+  0.50  fltrust_aligned trimmed_mean 0.0040
+  0.50   gaussian_noise trimmed_mean 0.0026
+  0.50   krum_collusion trimmed_mean 0.0164
+  0.50   label_flipping trimmed_mean 0.0022
+  0.50 low_mag_backdoor trimmed_mean 0.0027
+  0.50    sign_flipping         krum 0.0106
+  0.50      trim_attack trimmed_mean 0.0153
+
+PASS -> headroom exists -> proceed to realistic datasets + CNN.

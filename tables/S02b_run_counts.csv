@@ -1,0 +1,18 @@
+dataset,experiment_block,inference_status,n_runs,n_seeds,n_arms,n_cells,machines,max_dispatch_attempts
+cifar10,e1_invariant,check,48,10,1,21,experimentos-vm2:22;experimentos-vm3:26,1
+cifar10,e1_main,confirmatory,1680,10,8,21,experimentos-vm2:572;experimentos-vm3:628;notebook-Dell-G15-5530:480,1
+cifar10,e1_sens_factor,preregistered sensitivity,660,10,4,21,experimentos-vm2:235;experimentos-vm3:257;notebook-Dell-G15-5530:168,2
+cifar10,e1_sens_steps,preregistered sensitivity,420,10,2,21,experimentos-vm2:116;experimentos-vm3:131;notebook-Dell-G15-5530:173,1
+cifar10,e3_hardened,confirmatory,480,10,4,12,experimentos-vm2:127;experimentos-vm3:143;notebook-Dell-G15-5530:210,2
+cifar10,e3_main,confirmatory,600,10,5,12,experimentos-vm2:172;experimentos-vm3:179;notebook-Dell-G15-5530:249,1
+cifar10,e3_sens,preregistered sensitivity,240,10,2,12,experimentos-vm2:71;experimentos-vm3:77;notebook-Dell-G15-5530:92,2
+cifar10,x1_fixed,exploratory,420,10,2,21,experimentos-vm2:117;experimentos-vm3:126;notebook-Dell-G15-5530:177,1
+cifar10,x1_hardened,exploratory,480,10,4,12,experimentos-vm2:139;experimentos-vm3:138;notebook-Dell-G15-5530:203,1
+cifar10,x1_systems,exploratory,600,10,5,12,experimentos-vm2:164;experimentos-vm3:176;notebook-Dell-G15-5530:260,1
+cifar10,x5_fixed,descriptive,360,10,3,12,experimentos-vm2:108;experimentos-vm3:109;notebook-Dell-G15-5530:143,1
+cifar10,x5_replay,descriptive,240,10,2,12,experimentos-vm2:66;experimentos-vm3:67;notebook-Dell-G15-5530:107,2
+cifar10,x5_replay_same,descriptive,46,10,2,4,experimentos-vm2:13;experimentos-vm3:3;notebook-Dell-G15-5530:30,
+mnist,mnist_adaaggrl,reanalysis,420,10,2,21,not recorded:420,
+mnist,mnist_fixed,reanalysis,3150,10,7,21,not recorded:3150,
+mnist,mnist_hardened,reanalysis (addendum 3),840,10,4,21,not recorded:840,
+mnist,mnist_rq3,reanalysis,1050,10,5,21,not recorded:1050,

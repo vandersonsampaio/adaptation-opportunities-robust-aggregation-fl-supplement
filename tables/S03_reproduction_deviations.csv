@@ -1,0 +1,11 @@
+system,item,reference_specification,evaluated_configuration,classification,where_to_check
+FedStrategist,action set,3 rules,7 rules; fixed costs on the 4 added rules,necessary,src/defense/fedstrategist_selector.py
+FedStrategist,implementation,authors' code,re-implementation from the paper's specification,necessary,src/defense/fedstrategist_selector.py
+AdaAggRL,function approximators,unrestricted,linear approximators,necessary,src/defense/adaaggrl_agent.py
+AdaAggRL,state representation,"client-count-dependent vector, no conversion defined",mean of the clients' vectors in the round,necessary,src/defense/adaaggrl_agent.py
+AdaAggRL,weights,no guarantee of unit sum,renormalised to sum 1,necessary,src/defense/adaaggrl_agent.py
+AdaAggRL,feature extractor,pre-training unspecified,"random (main); pretrained (sensitivity, e3_sens)",sensitivity,results/p1_campaign/checks/SUMMARY.md (extractor SHA-256)
+FedProx,proximal term,proximal term in local objective,damped mean at the server,necessary,src/defense/aggregation_methods.py::FedProxStrategy
+FLTrust,server update,same number of iterations as the clients,step parity (server_steps=median); epochs as sensitivity,faithful,results/p1_parity/PLAN.md
+FLTrust,global rate,"alpha set per dataset, common to all rules","factor 1/3 on CIFAR-10, 1 on MNIST, common to all rules",faithful,results/p1_parity/lr_tuning/; PREREGISTRATION.md Sec. 2
+all,CIFAR-10 port,-,see results/p1_cifar10/DEVIATIONS.md,documented,results/p1_cifar10/DEVIATIONS.md

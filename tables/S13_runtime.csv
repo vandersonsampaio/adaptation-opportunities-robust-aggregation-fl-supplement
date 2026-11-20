@@ -1,0 +1,8 @@
+system,seconds_per_round,setting,source
+fixed,24.8685,"CIFAR-10, alpha 0.5, sign_flipping, 12 concurrent processes (cost probe, part D)",results/p1_cifar10/e0b/costs.json (scripts/p1/cost_probe_d.py)
+fltrust,23.1165,"CIFAR-10, alpha 0.5, sign_flipping, 12 concurrent processes (cost probe, part D)",results/p1_cifar10/e0b/costs.json (scripts/p1/cost_probe_d.py)
+random,24.6188,"CIFAR-10, alpha 0.5, sign_flipping, 12 concurrent processes (cost probe, part D)",results/p1_cifar10/e0b/costs.json (scripts/p1/cost_probe_d.py)
+attack_aware,24.6918,"CIFAR-10, alpha 0.5, sign_flipping, 12 concurrent processes (cost probe, part D)",results/p1_cifar10/e0b/costs.json (scripts/p1/cost_probe_d.py)
+gradf,25.1359,"CIFAR-10, alpha 0.5, sign_flipping, 12 concurrent processes (cost probe, part D)",results/p1_cifar10/e0b/costs.json (scripts/p1/cost_probe_d.py)
+fedstrategist,24.4501,"CIFAR-10, alpha 0.5, sign_flipping, 12 concurrent processes (cost probe, part D)",results/p1_cifar10/e0b/costs.json (scripts/p1/cost_probe_d.py)
+adaaggrl,36.4911,"CIFAR-10, alpha 0.5, sign_flipping, 12 concurrent processes (cost probe, part D)",results/p1_cifar10/e0b/costs.json (scripts/p1/cost_probe_d.py)

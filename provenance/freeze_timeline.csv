@@ -1,0 +1,18 @@
+document,declared_freeze,doc_mtime,first_commit,first_commit_date,first_push,first_run,first_run_source,mtime_before_first_run,commit_before_first_run,push_before_first_run
+results/p1_campaign/PREREGISTRATION.md,2026-11-04,2026-11-04 04:02:30,770f0ff,2026-11-04 07:59:46,2026-11-11 21:34:41,2026-11-04 04:11:35,dispatcher log,True,False,False
+results/p1_campaign/ADDENDUM_1.md,,2026-11-04 06:04:05,770f0ff,2026-11-04 07:59:46,2026-11-11 21:34:41,2026-11-04 04:11:35,dispatcher log,False,False,False
+results/p1_campaign/ADDENDUM_2.md,,2026-11-11 21:50:57,1c8cd5a,2026-11-11 22:03:34,2026-11-14 15:17:06,2026-11-11 22:03:41,dispatcher log,True,True,False
+results/p1_campaign/ADDENDUM_3.md,,2026-11-14 15:28:14,b7953fd,2026-11-14 15:28:45,2026-11-15 17:17:55,2026-11-14 15:29:44,dispatcher log,True,True,False
+results/p1_parity/mnist_trailing/ADDENDUM.md,2026-11-03 21:00:09,2026-11-03 21:00:09,04de361,2026-11-03 23:52:08,2026-11-06 23:50:13,2026-11-03 23:07:40,dispatcher log,True,False,False
+results/p1_parity/mnist_trailing/ADDENDUM_2.md,,2026-11-04 07:59:47,3127d83,2026-11-04 13:58:27,2026-11-06 23:50:13,2026-11-04 08:56:02,earliest output mtime (upper bound),True,False,False
+results/p1_parity/mnist_trailing/ADDENDUM_3.md,,2026-11-15 15:52:25,ab91312,2026-11-15 16:35:47,2026-11-15 17:17:51,2026-11-15 16:01:15,earliest output mtime (upper bound),True,False,False
+results/p1_e4a/PLAN.md,2026-11-04,2026-11-04 13:58:18,3127d83,2026-11-04 13:58:27,2026-11-06 23:50:13,2026-11-04 14:14:15,earliest output mtime (upper bound),True,True,False
+results/p1_parity/PLAN.md,2026-10-30 16:30:52,2026-10-30 16:30:51,c8cc2e8,2026-11-02 06:45:36,2026-11-06 23:50:13,2026-11-01 13:41:26,earliest output mtime (upper bound),True,False,False
+results/p1_parity/gradf_repeat/PLAN.md,2026-11-02 06:51:35,2026-11-02 06:51:35,46742e5,2026-11-02 21:02:02,2026-11-06 23:50:13,2026-11-02 08:52:45,earliest output mtime (upper bound),True,False,False
+results/p1_parity/gradf_ablation/PLAN.md,2026-11-02 21:04:41,2026-11-02 21:04:41,53c28e6,2026-11-03 08:39:12,2026-11-06 23:50:13,2026-11-02 22:34:14,earliest output mtime (upper bound),True,False,False
+results/p1_parity/gradf_layer2/PLAN.md,2026-11-03 08:50:27,2026-11-03 08:50:27,a09ddaa,2026-11-03 09:50:58,2026-11-06 23:50:13,2026-11-03 09:17:52,earliest output mtime (upper bound),True,False,False
+results/p1_parity/gradf_layer2/step/ADDENDUM.md,2026-11-03 09:51:46,2026-11-03 09:51:46,5dad7b2,2026-11-03 09:51:46,2026-11-06 23:50:13,2026-11-03 09:51:49,earliest output mtime (upper bound),True,True,False
+results/p1_parity/cifar_step_pilot/ADDENDUM.md,2026-11-03 10:10:27,2026-11-03 10:10:27,7b21876,2026-11-03 11:34:32,2026-11-06 23:50:13,2026-11-03 10:10:28,earliest output mtime (upper bound),True,False,False
+results/p1_parity/cifar_factor_sweep/ADDENDUM.md,2026-11-03 11:46:09,2026-11-03 11:46:08,1ac03f4,2026-11-03 20:46:25,2026-11-06 23:50:13,2026-11-03 11:46:10,earliest output mtime (upper bound),True,False,False
+results/p1_parity/lr_tuning/ADDENDUM.md,2026-11-03 15:12:52,2026-11-03 15:12:52,a4efb3a,2026-11-03 20:46:26,2026-11-06 23:50:13,2026-11-03 15:13:54,earliest output mtime (upper bound),True,False,False
+results/p1_parity/factor_attack_check/ADDENDUM.md,2026-11-03 20:45:47,2026-11-03 20:45:47,3d38bbc,2026-11-03 20:46:27,2026-11-06 23:50:13,2026-11-03 20:45:49,earliest output mtime (upper bound),True,False,False

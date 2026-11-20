@@ -1,0 +1,13 @@
+table,metric,alpha,reference,n,mean_pp,ci95_lo_pp,ci95_hi_pp,p_wilcoxon,p_t,d_z
+headroom,phase score A (primary),0.1,in-sample best fixed (fltrust),10,1.64853,0.818287,2.47878,0.00195312,0.00150676,1.42041
+headroom,phase score A (primary),0.1,cross-fitted fixed,10,1.64853,0.818287,2.47878,0.00195312,0.00150676,1.42041
+headroom,phase score A (primary),0.5,in-sample best fixed (trimmed_mean),10,0.751667,0.734739,0.768594,0.00195312,4.87132e-15,31.7658
+headroom,phase score A (primary),0.5,cross-fitted fixed,10,0.751667,0.734739,0.768594,0.00195312,4.87132e-15,31.7658
+headroom,"trailing, last 5 rounds",0.1,in-sample best fixed (fltrust),10,-0.8016,-2.28538,0.682181,0.232422,0.252707,-0.386465
+headroom,"trailing, last 5 rounds",0.1,cross-fitted fixed,10,-0.8016,-2.28538,0.682181,0.232422,0.252707,-0.386465
+headroom,"trailing, last 5 rounds",0.5,in-sample best fixed (trimmed_mean),10,0.3484,0.303582,0.393218,0.00195312,2.81543e-08,5.56096
+headroom,"trailing, last 5 rounds",0.5,cross-fitted fixed,10,0.3484,0.303582,0.393218,0.00195312,2.81543e-08,5.56096
+headroom,final round,0.1,in-sample best fixed (fltrust),10,0.963,-5.10916,7.03516,0.902344,0.728045,0.11345
+headroom,final round,0.1,cross-fitted fixed,10,0.963,-5.10916,7.03516,0.902344,0.728045,0.11345
+headroom,final round,0.5,in-sample best fixed (krum),10,-0.418,-1.19747,0.361471,0.0839844,0.255967,-0.383618
+headroom,final round,0.5,cross-fitted fixed,10,-0.418,-1.19747,0.361471,0.0839844,0.255967,-0.383618
