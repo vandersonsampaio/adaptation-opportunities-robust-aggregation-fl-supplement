@@ -1,0 +1,13 @@
+scope,machine,n_runs,s_per_round_min,s_per_round_median,s_per_round_max,minutes_per_run_min,minutes_per_run_p05,minutes_per_run_median,minutes_per_run_p95,minutes_per_run_max,source
+dispatched runs (all CIFAR-10 blocks except x5_replay_same),all,6228,12.2538,17.143,78.1758,22.4652,24.9477,31.4288,69.4756,143.322,seconds and rounds fields of each CIFAR-10 run output (see S02_run_inventory)
+dispatched runs (all CIFAR-10 blocks except x5_replay_same),experimentos-vm2,1909,12.5865,16.1308,44.5696,23.0753,25.5718,29.5731,63.701,81.7109,seconds and rounds fields of each CIFAR-10 run output (see S02_run_inventory)
+dispatched runs (all CIFAR-10 blocks except x5_replay_same),experimentos-vm3,2057,12.2538,14.8323,35.2621,22.4652,24.168,27.1926,59.5699,64.6473,seconds and rounds fields of each CIFAR-10 run output (see S02_run_inventory)
+dispatched runs (all CIFAR-10 blocks except x5_replay_same),notebook-Dell-G15-5530,2262,16.1212,24.982,78.1758,29.5556,33.6069,45.8002,85.673,143.322,seconds and rounds fields of each CIFAR-10 run output (see S02_run_inventory)
+x5_replay_same only (run outside the dispatchers),all,46,8.12896,29.3646,45.2394,14.9031,27.8881,53.8352,81.9665,82.9389,seconds and rounds fields of each CIFAR-10 run output (see S02_run_inventory)
+x5_replay_same only (run outside the dispatchers),experimentos-vm2,13,8.12896,17.697,23.1763,14.9031,15.2787,32.4446,42.3863,42.4898,seconds and rounds fields of each CIFAR-10 run output (see S02_run_inventory)
+x5_replay_same only (run outside the dispatchers),experimentos-vm3,3,17.3403,21.2983,21.807,31.7905,32.5162,39.047,39.8862,39.9795,seconds and rounds fields of each CIFAR-10 run output (see S02_run_inventory)
+x5_replay_same only (run outside the dispatchers),notebook-Dell-G15-5530,30,15.2073,34.9805,45.2394,27.88,28.5578,64.131,82.0531,82.9389,seconds and rounds fields of each CIFAR-10 run output (see S02_run_inventory)
+all CIFAR-10 runs,all,6274,8.12896,17.2029,78.1758,14.9031,24.9478,31.5387,70.2931,143.322,seconds and rounds fields of each CIFAR-10 run output (see S02_run_inventory)
+all CIFAR-10 runs,experimentos-vm2,1922,8.12896,16.1342,44.5696,14.9031,25.5506,29.5793,63.6976,81.7109,seconds and rounds fields of each CIFAR-10 run output (see S02_run_inventory)
+all CIFAR-10 runs,experimentos-vm3,2060,12.2538,14.8367,35.2621,22.4652,24.1692,27.2007,59.564,64.6473,seconds and rounds fields of each CIFAR-10 run output (see S02_run_inventory)
+all CIFAR-10 runs,notebook-Dell-G15-5530,2292,15.2073,25.1298,78.1758,27.88,33.5878,46.0714,85.6619,143.322,seconds and rounds fields of each CIFAR-10 run output (see S02_run_inventory)

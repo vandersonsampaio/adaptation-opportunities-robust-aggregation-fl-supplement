@@ -1,7 +1,7 @@
 {
-  "title": "Adaptation Opportunities in Byzantine-Robust Aggregation for Federated Learning: Supplementary Material",
+  "title": "Adaptive Aggregation Opportunities under Byzantine Attacks in Federated Learning: Supplementary Material",
   "upload_type": "dataset",
-  "version": "0.1",
+  "version": "1.0",
   "description": "Supplementary material for a study of adaptation opportunities in Byzantine-robust aggregation for federated learning (MNIST and CIFAR-10): frozen analysis plans and addenda with recorded SHA-256 hashes, per-seed run outputs, analysis outputs, statistical contrasts, supplementary tables, provenance records, archived code (fl-gradf tags p1.2.0-cifar10 and p1.2.0-mnist), and the scripts that rebuild the tables and verify the deposit. Data, tables and documents: CC BY 4.0; code and scripts: MIT.",
   "creators": [
     {"name": "Sampaio, Vanderson S. de O. L.", "affiliation": "Department of Informatics and Statistics (INE), Federal University of Santa Catarina", "orcid": "0000-0002-0509-4638"},

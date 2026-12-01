@@ -1,15 +1,15 @@
 cff-version: 1.2.0
 message: "If you use these data or scripts, please cite the article below and this repository."
 type: dataset
-title: "Adaptation Opportunities in Byzantine-Robust Aggregation for Federated Learning: Supplementary Material"
+title: "Adaptive Aggregation Opportunities under Byzantine Attacks in Federated Learning: Supplementary Material"
 abstract: >-
   Supplementary material for a study of adaptation opportunities in Byzantine-robust
   aggregation for federated learning (MNIST and CIFAR-10): frozen analysis plans and addenda
   with recorded SHA-256 hashes, per-seed run outputs, analysis outputs, statistical contrasts,
   supplementary tables, provenance records, archived code, and the scripts that rebuild the
   tables and verify the deposit.
-version: "0.1"
-date-released: 2026-11-20
+version: "1.0"
+date-released: 2026-11-30
 authors:
   - given-names: "Vanderson S. de O. L."
     family-names: Sampaio
@@ -32,8 +32,7 @@ keywords:
   - Reproducibility
 preferred-citation:
   type: article
-  title: "Oportunidades de Adaptação na Agregação Bizantino-Robusta em Aprendizado Federado"
-  notes: "Provisional title; the final title will be in English."
+  title: "Adaptive Aggregation Opportunities under Byzantine Attacks in Federated Learning"
   authors:
     - given-names: "Vanderson S. de O. L."
       family-names: Sampaio

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the supplementary tables S01–S13 from the files in this deposit.
+"""Build the supplementary tables S00–S14 from the files in this deposit.
 
 Reads only files under ``results/`` (and ``code/`` for nothing but references) and writes
 ``tables/*.csv``. No number in the tables is typed by hand: every value is either read from a
@@ -152,6 +152,7 @@ def cifar_runs():
             d = jload(path)
             lr = d.get("learner", {})
             arm = d["arm"]
+            acc = np.asarray(d.get("accuracy") or [], dtype=float)
             if block.startswith("x5_replay"):
                 system = "fedstrategist"
             else:
@@ -168,6 +169,9 @@ def cifar_runs():
                 "campaign_code_sha256": d.get("campaign_code_sha256"), "seconds": d.get("seconds"),
                 "identical_params": d.get("identical_params"), "source_block": d.get("source_block"),
                 "n_pretraining_runs": len(d.get("pretraining") or []),
+                # mean accuracy over rounds 71-90 and 91-110 (1-based), for the horizon check (S14)
+                "acc_r71_90": acc[70:90].mean() if len(acc) >= 110 else np.nan,
+                "acc_r91_110": acc[90:110].mean() if len(acc) >= 110 else np.nan,
             })
     return rows
 
@@ -346,10 +350,22 @@ def s05():
                              "contrast": f"{label}, root {root[1:]}", "cells": 21,
                              "inference_status": "preregistered sensitivity", **stat_row(s[root][k]),
                              "source": f"{C}/analysis/analysis.json:E1_server_steps_factor_one.{root}.{k}"})
-    if isinstance(s.get("D_native"), dict) and "mean" in s["D_native"]:
+    # D_native is keyed by grid ({"all_21": {...}, "no_fltrust_aligned_18": {...}}), like E1_factor_*.
+    for cells_key, cells in [("all_21", 21), ("no_fltrust_aligned_18", 18)]:
+        d = (s.get("D_native") or {}).get(cells_key)
+        if not isinstance(d, dict) or "mean" not in d:
+            continue
         rows.append({"dataset": "cifar10", "metric": "trailing5", "factor": "1", "server_steps": "native",
-                     "contrast": "D under native steps", "cells": 21, "inference_status": "preregistered sensitivity",
-                     **stat_row(s["D_native"]), "source": f"{C}/analysis/analysis.json:E1_server_steps_factor_one.D_native"})
+                     "contrast": "D = V(2500) - V(100), V = FLTrust - TM, FLTrust with native steps (epochs)",
+                     "cells": cells,
+                     "inference_status": "preregistered sensitivity" + ("" if cells == 21 else " (secondary grid)"),
+                     **stat_row(d), "source": f"{C}/analysis/analysis.json:E1_server_steps_factor_one.D_native.{cells_key}"})
+        for v in ("V_r100", "V_r2500"):
+            if v in d:
+                rows.append({"dataset": "cifar10", "metric": "trailing5", "factor": "1", "server_steps": "native",
+                             "contrast": f"V at root {v[3:]} (FLTrust native - TM)", "cells": cells,
+                             "inference_status": "descriptive", **stat_row(d[v]),
+                             "source": f"{C}/analysis/analysis.json:E1_server_steps_factor_one.D_native.{cells_key}.{v}"})
     # MNIST, final round: step parity vs epochs (p1_parity analysis)
     p = jload(f"{R}/p1_parity/analysis/analysis.json")
     for k, v in p.items():
@@ -488,6 +504,127 @@ def s07():
     piv = df.pivot_table(index=["dataset", "factor", "cells", "metric"], columns="arsenal", values="H_loso_pp").dropna()
     piv["ratio_D7_over_DR"] = piv["D_7"] / piv["D_R"]
     write(piv.reset_index(), "S07b_headroom_ratio_D7_DR")
+    return df
+
+
+# --------------------------------------------------------------------------- S07c
+GRID = {
+    21: ["sign_flipping", "gaussian_noise", "label_flipping", "low_mag_backdoor", "trim_attack",
+         "krum_collusion", "fltrust_aligned"],
+    18: ["sign_flipping", "gaussian_noise", "label_flipping", "low_mag_backdoor", "trim_attack", "krum_collusion"],
+    12: ["sign_flipping", "label_flipping", "trim_attack", "krum_collusion"],
+}
+
+
+def _loso(acc, idx):
+    """Copy of scripts/p1/inference.py::loso_headroom (archived code), returning H_LOSO only."""
+    sub = acc[:, idx, :]
+    rows = np.arange(sub.shape[0])
+    h_s = np.full(sub.shape[1], np.nan)
+    for i in range(sub.shape[1]):
+        keep = idx != idx[i]
+        if not keep.any():
+            continue
+        sel = sub[:, keep, :].mean(axis=1)
+        h_s[i] = np.mean(sub[rows, i, sel.argmax(axis=1)] - sub[:, i, sel.mean(axis=0).argmax()])
+    return np.nanmean(h_s)
+
+
+def _stability(acc):
+    """As scripts/p1/inference.py::e2_selection_stability: share of LOSO folds whose d* (and, per cell,
+    whose winner) equals the choice made on all seeds."""
+    mean = acc.mean(axis=1)
+    r_in, d_in = mean.argmax(axis=1), mean.mean(axis=0).argmax()
+    k = acc.shape[1]
+    cell, dstar = [], []
+    for i in range(k):
+        sel = (acc.sum(axis=1) - acc[:, i, :]) / (k - 1)
+        cell.append(np.mean(sel.argmax(axis=1) == r_in))
+        dstar.append(sel.mean(axis=0).argmax() == d_in)
+    return float(np.mean(dstar)), float(np.mean(cell))
+
+
+def _cube(runs, rules, attacks):
+    """[cell, seed, rule] array of primary_trailing5 (fraction); None if the grid is incomplete."""
+    d = runs[runs.attack.isin(attacks) & runs.rule.isin(rules)]
+    p = d.pivot_table(index=["alpha", "attack", "seed"], columns="rule", values="primary_trailing5", aggfunc="first")
+    if any(r not in p.columns for r in rules):
+        return None
+    p = p[rules]
+    cells = sorted(p.index.droplevel("seed").unique())
+    seeds = sorted(p.index.get_level_values("seed").unique())
+    if len(cells) != 3 * len(attacks):
+        return None
+    p = p.reindex(pd.MultiIndex.from_tuples([(*c, s) for c in cells for s in seeds]))
+    if p.isna().any().any():
+        return None
+    return p.values.reshape(len(cells), len(seeds), len(rules))
+
+
+def s07c(cr, mr, s07df, n_boot=20000):
+    """D_7 vs D_R on the same grid: H_LOSO of each, their paired difference with a seed-bootstrap CI
+    (the SAME resamples for both rule sets, generated as in inference.py::e2_headroom, seed 0), and the
+    selection stability of d* and of the per-cell winners. Recomputed from the run outputs; the H_LOSO
+    values and their CIs must equal those of S07 (checked below)."""
+    cifar = pd.DataFrame([{"factor": "1/3" if abs(r["global_lr"] - 1 / 3) < 1e-9 else "1",
+                           "rule": re.sub(r"_r100$", "", r["arm"]), "alpha": r["alpha"], "attack": r["attack"],
+                           "seed": r["seed"], "primary_trailing5": r["primary_trailing5"]}
+                          for r in cr if r["root"] == 100 and r["server_steps"] == "median"
+                          and r["arm"].endswith("_r100")])
+    mnist = pd.DataFrame([{"factor": "1", "rule": r["arm"], "alpha": r["alpha"], "attack": r["attack"],
+                           "seed": r["seed"], "primary_trailing5": r["primary_trailing5"]}
+                          for r in mr if r["block"] == "mnist_fixed" and r["root"] == 100])
+    rows = []
+    for ds, runs in (("mnist", mnist), ("cifar10", cifar)):
+        for factor in sorted(runs.factor.unique()):
+            fr = runs[runs.factor == factor]
+            for cells, attacks in GRID.items():
+                cubes = {ars: _cube(fr, rules, attacks) for ars, rules in (("D_R", D_R), ("D_7", D_7))}
+                if cubes["D_R"] is None:
+                    continue
+                n = cubes["D_R"].shape[1]
+                rng = np.random.default_rng(0)
+                boot = {ars: [] for ars in cubes if cubes[ars] is not None}
+                for _ in range(n_boot):
+                    idx = rng.integers(0, n, size=n)
+                    if len(np.unique(idx)) < 2:
+                        idx[0] = (idx[0] + 1) % n
+                    for ars in boot:
+                        boot[ars].append(_loso(cubes[ars], idx))
+                r = {"dataset": ds, "factor": factor, "cells": cells, "metric": "trailing5", "n_seeds": n}
+                base = np.arange(n)
+                for ars in ("D_R", "D_7"):
+                    if cubes[ars] is None:
+                        continue
+                    h = _loso(cubes[ars], base)
+                    lo, hi = np.percentile(boot[ars], [2.5, 97.5])
+                    ds_stab, cell_stab = _stability(cubes[ars])
+                    r.update({f"H_loso_{ars}_pp": h * PP, f"H_loso_{ars}_ci95_lo_pp": lo * PP,
+                              f"H_loso_{ars}_ci95_hi_pp": hi * PP, f"dstar_stability_{ars}": ds_stab,
+                              f"cell_winner_stability_{ars}": cell_stab})
+                    ref = s07df[(s07df.dataset == ds) & (s07df.factor == factor) & (s07df.arsenal == ars)
+                                & (s07df.cells == cells) & (s07df.metric == "trailing5")]
+                    if len(ref):
+                        r[f"matches_S07_{ars}"] = bool(np.isclose(ref.H_loso_pp.iloc[0], h * PP, rtol=1e-5, atol=1e-5) and
+                                                       np.isclose(ref.H_loso_ci95_lo_pp.iloc[0], lo * PP, rtol=1e-5, atol=1e-5) and
+                                                       np.isclose(ref.H_loso_ci95_hi_pp.iloc[0], hi * PP, rtol=1e-5, atol=1e-5))
+                if cubes["D_7"] is not None:
+                    diff = np.asarray(boot["D_7"]) - np.asarray(boot["D_R"])
+                    lo, hi = np.percentile(diff, [2.5, 97.5])
+                    r.update({"D7_minus_DR_pp": r["H_loso_D_7_pp"] - r["H_loso_D_R_pp"],
+                              "D7_minus_DR_ci95_lo_pp": lo * PP, "D7_minus_DR_ci95_hi_pp": hi * PP,
+                              "ratio_D7_over_DR": r["H_loso_D_7_pp"] / r["H_loso_D_R_pp"]})
+                rows.append(r)
+    df = pd.DataFrame(rows)
+    df["protocol"] = ("H_LOSO as in S07; paired difference and CIs from the same 20,000 joint seed resamples "
+                      "for both rule sets (numpy default_rng(0)); stability = share of LOSO folds whose choice "
+                      "equals the all-seed choice")
+    df["source"] = "run outputs via S02_run_inventory (primary_trailing5, root 100, step parity)"
+    for c in [c for c in df.columns if c.startswith("matches_S07_")]:
+        bad = df[df[c] == False]  # noqa: E712
+        if len(bad):
+            raise SystemExit(f"S07c: recomputed H_LOSO differs from S07 for\n{bad[['dataset', 'factor', 'cells']]}")
+    write(df, "S07c_headroom_D7_vs_DR")
 
 
 # --------------------------------------------------------------------------- S08 / S09 / S11
@@ -645,6 +782,53 @@ def s13(cr):
     g = df.groupby(["block", "arm", "machine"]).s_per_round.describe(percentiles=[0.25, 0.5, 0.75]).reset_index()
     g["note"] = "wall-clock under concurrent load (6-12 processes per machine); includes pretraining for GRADF/attack-aware; not an isolated algorithmic cost"
     write(g, "S13b_runtime_campaign_observed")
+    # Summary quoted in the supplement. The 46 x5_replay_same runs were run by hand outside the
+    # dispatchers (no start/end times, different load), so the campaign summary leaves them out and
+    # reports them on their own rows.
+    df["minutes_per_run"] = [r["seconds"] / 60 if r["seconds"] else np.nan for r in cr if r["block"] in CIFAR_BLOCKS]
+    scopes = [("dispatched runs (all CIFAR-10 blocks except x5_replay_same)", df[df.block != "x5_replay_same"]),
+              ("x5_replay_same only (run outside the dispatchers)", df[df.block == "x5_replay_same"]),
+              ("all CIFAR-10 runs", df)]
+    rows = []
+    for scope, d in scopes:
+        for machine, dm in [("all", d)] + sorted(d.groupby("machine")):
+            s, m = dm.s_per_round.dropna(), dm.minutes_per_run.dropna()
+            rows.append({"scope": scope, "machine": machine, "n_runs": len(s),
+                         "s_per_round_min": s.min(), "s_per_round_median": s.median(), "s_per_round_max": s.max(),
+                         "minutes_per_run_min": m.min(), "minutes_per_run_p05": m.quantile(0.05),
+                         "minutes_per_run_median": m.median(), "minutes_per_run_p95": m.quantile(0.95),
+                         "minutes_per_run_max": m.max()})
+    out = pd.DataFrame(rows)
+    out["source"] = "seconds and rounds fields of each CIFAR-10 run output (see S02_run_inventory)"
+    write(out, "S13c_runtime_campaign_summary")
+
+
+# --------------------------------------------------------------------------- S14
+def s14(cr):
+    """Horizon check: mean accuracy over rounds 71-90 vs 91-110 (CIFAR-10, 110 rounds).
+    Campaign rows: every e1_main run (fixed rules, factor 1/3), from the run outputs.
+    Pilot rows: the FLTrust factor sweep (seeds outside 42-51), from its stored curves."""
+    rows = []
+    d = pd.DataFrame([{"arm": r["arm"], "w1": r["acc_r71_90"], "w2": r["acc_r91_110"]}
+                      for r in cr if r["block"] == "e1_main"])
+    d["change"] = (d.w2 - d.w1) * PP
+    for arm, g in [("all fixed-rule arms", d)] + sorted(d.groupby("arm")):
+        rows.append({"study": "CIFAR-10 campaign, e1_main (factor 1/3, seeds 42-51)", "factor": "1/3",
+                     "arm_or_attack": arm, "root": "", "n": len(g),
+                     "acc_r71_90_pct": g.w1.mean() * PP, "acc_r91_110_pct": g.w2.mean() * PP,
+                     "change_pp": g.change.mean(), "source": f"{C}/e1_main/raw/*.json:accuracy"})
+    sweep = f"{R}/p1_parity/cifar_factor_sweep/analysis/curves.csv"
+    cv = pd.read_csv(sweep)
+    cv["w"] = np.where(cv["round"].between(71, 90), "w1", np.where(cv["round"].between(91, 110), "w2", ""))
+    cv = cv[cv.w != ""]
+    per = cv.groupby(["factor", "attack", "root", "seed", "w"]).accuracy.mean().unstack("w")
+    agg = per.groupby(["factor", "attack", "root"]).agg(n=("w1", "size"), w1=("w1", "mean"), w2=("w2", "mean")).reset_index()
+    for _, r in agg.iterrows():
+        rows.append({"study": "pilot: FLTrust factor sweep (seeds outside 42-51)", "factor": str(r["factor"]),
+                     "arm_or_attack": f"fltrust | {r['attack']}", "root": r["root"], "n": int(r["n"]),
+                     "acc_r71_90_pct": r["w1"], "acc_r91_110_pct": r["w2"], "change_pp": r["w2"] - r["w1"],
+                     "source": sweep})
+    write(pd.DataFrame(rows), "S14_horizon_windows")
 
 
 # --------------------------------------------------------------------------- S00
@@ -685,7 +869,7 @@ def main():
     s04()
     s05()
     s06()
-    s07()
+    s07c(cr, mr, s07())
     a = s08()
     b = s09()
     hypothesis_families(a, b)
@@ -693,6 +877,7 @@ def main():
     s11()
     s12()
     s13(cr)
+    s14(cr)
 
 
 if __name__ == "__main__":

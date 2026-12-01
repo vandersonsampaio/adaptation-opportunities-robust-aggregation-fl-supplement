@@ -1,7 +1,7 @@
 # Known limitations of this deposit
 
-Limitations of the study itself are in `Supplementary.md`, Sec. 11. This file lists gaps in the
-deposit and its provenance records.
+Limitations of the study itself are discussed in the article (Threats to Validity) and in
+`Supplementary_Material.pdf`. This file lists gaps in the deposit and its provenance records.
 
 1. **Pre-registration is not externally timestamped.** Every frozen document was written before
    the runs it governs according to its file modification time, and the campaign dispatcher logs
@@ -20,7 +20,9 @@ deposit and its provenance records.
 3. **MNIST runs did not record the machine** or a per-run code hash; they are tied to code
    through the per-file hashes in their addenda.
 4. **Package versions at run time were not recorded.** `environment/requirements-freeze-pc.txt` was
-   captured after the runs; the VMs' package lists are missing.
+   captured after the runs. The VMs were built from the PC's freeze of 2026-11-04 (GPU packages
+   replaced by CPU builds), but that file was not kept and no freeze of the VMs exists
+   (`environment/hardware.md`).
 5. **Per-job stderr logs are not included** (about 17 MB of TensorFlow start-up messages for the
    CIFAR-10 campaign alone). Start/end times are in the dispatcher logs.
 6. **FedStrategist variant labels are inverted in early MNIST outputs.** In the code, variant `a`

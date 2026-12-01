@@ -1,0 +1,26 @@
+study,factor,arm_or_attack,root,n,acc_r71_90_pct,acc_r91_110_pct,change_pp,source
+"CIFAR-10 campaign, e1_main (factor 1/3, seeds 42-51)",1/3,all fixed-rule arms,,1680,33.8157,35.1308,1.31511,results/p1_campaign/e1_main/raw/*.json:accuracy
+"CIFAR-10 campaign, e1_main (factor 1/3, seeds 42-51)",1/3,clustering_r100,,210,33.9463,35.3435,1.39715,results/p1_campaign/e1_main/raw/*.json:accuracy
+"CIFAR-10 campaign, e1_main (factor 1/3, seeds 42-51)",1/3,fedavg_r100,,210,33.9572,35.6059,1.64878,results/p1_campaign/e1_main/raw/*.json:accuracy
+"CIFAR-10 campaign, e1_main (factor 1/3, seeds 42-51)",1/3,fedprox_r100,,210,33.5946,35.1832,1.5886,results/p1_campaign/e1_main/raw/*.json:accuracy
+"CIFAR-10 campaign, e1_main (factor 1/3, seeds 42-51)",1/3,fltrust_r100,,210,37.1177,37.925,0.80731,results/p1_campaign/e1_main/raw/*.json:accuracy
+"CIFAR-10 campaign, e1_main (factor 1/3, seeds 42-51)",1/3,fltrust_r2500,,210,46.141,47.0168,0.87575,results/p1_campaign/e1_main/raw/*.json:accuracy
+"CIFAR-10 campaign, e1_main (factor 1/3, seeds 42-51)",1/3,krum_r100,,210,21.3301,22.2688,0.938748,results/p1_campaign/e1_main/raw/*.json:accuracy
+"CIFAR-10 campaign, e1_main (factor 1/3, seeds 42-51)",1/3,median_r100,,210,31.0234,32.6007,1.57728,results/p1_campaign/e1_main/raw/*.json:accuracy
+"CIFAR-10 campaign, e1_main (factor 1/3, seeds 42-51)",1/3,trimmed_mean_r100,,210,33.4152,35.1024,1.68727,results/p1_campaign/e1_main/raw/*.json:accuracy
+pilot: FLTrust factor sweep (seeds outside 42-51),1,fltrust | sign_flipping,100,3,20.94,23.8562,2.91617,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1,fltrust | sign_flipping,2500,3,17.9192,17.8173,-0.101833,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1,fltrust | trim_attack,100,3,21.249,23.966,2.717,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1,fltrust | trim_attack,2500,3,19.2003,19.8328,0.6325,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1/10,fltrust | sign_flipping,100,3,28.4283,29.8838,1.4555,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1/10,fltrust | sign_flipping,2500,3,24.2933,26.543,2.24967,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1/10,fltrust | trim_attack,100,3,30.5605,32.5555,1.995,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1/10,fltrust | trim_attack,2500,3,23.8227,26.4607,2.638,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1/3,fltrust | sign_flipping,100,3,32.724,34.7692,2.04517,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1/3,fltrust | sign_flipping,2500,3,37.6135,39.1463,1.53283,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1/3,fltrust | trim_attack,100,3,32.6557,34.2027,1.547,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1/3,fltrust | trim_attack,2500,3,38.259,39.0017,0.742667,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1/5,fltrust | sign_flipping,100,3,33.4885,33.424,-0.0645,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1/5,fltrust | sign_flipping,2500,3,32.024,34.8317,2.80767,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1/5,fltrust | trim_attack,100,3,32.992,32.819,-0.173,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
+pilot: FLTrust factor sweep (seeds outside 42-51),1/5,fltrust | trim_attack,2500,3,33.0037,35.9307,2.927,results/p1_parity/cifar_factor_sweep/analysis/curves.csv
